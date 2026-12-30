@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İNG-185 Yabancı Dil I — Final Çalışma ve Sınav Portalı</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --brand-navy: #1e3a5f;
+      --brand-navy-light: #2c5282;
+      --accent-gold: #c89d54;
+      --border-color: #e2e8f0;
+      --ok-bg: #f0fff4;
+      --ok-border: #38a169;
+      --ok-text: #22543d;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-text: #92400e;
+      --err-bg: #fef2f2;
+      --err-border: #dc2626;
+      --err-text: #991b1b;
+      --info-bg: #ebf8ff;
+      --info-text: #2b6cb0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 2.1rem 1.5rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+    .header-container { max-width: 1140px; margin: 0 auto; }
+    .course-tag {
+      display: inline-block;
+      background: rgba(200,157,84,0.22);
+      color: #f6e0b5;
+      border: 1px solid var(--accent-gold);
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+    header h1 { font-size: 1.9rem; font-weight: 700; margin-bottom: 0.45rem; }
+    header p { color: #cbd5e0; font-size: 1rem; max-width: 900px; }
+    .portal-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .portal-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.68rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.48rem 0.95rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: #edf2f7; color: var(--brand-navy); }
+    .nav-link.active { background: var(--brand-navy); color: #fff; }
+    .nav-link.gold-pill { border: 1px solid var(--accent-gold); background: #fffaf0; color: #8c631e; }
+    .nav-link.gold-pill:hover { background: var(--accent-gold); color: #fff; }
+    main { max-width: 1140px; margin: 1.75rem auto 3rem; padding: 0 1.5rem; }
+    .exam-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.6rem;
+    }
+    .exam-banner-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.5rem; }
+    .exam-banner h2 { font-size: 1.15rem; color: var(--brand-navy); }
+    .scope-badge {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border: 1px solid #bee3f8;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.24rem 0.7rem;
+      border-radius: 999px;
+    }
+    .format-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }
+    .format-pill { background: #f8fafc; border: 1px solid var(--border-color); border-radius: 6px; padding: 0.68rem 0.9rem; font-size: 0.87rem; }
+    .format-pill strong { display: block; color: var(--brand-navy); font-size: 0.95rem; }
+    .format-pill.warn { background: var(--err-bg); border-color: #fecaca; color: var(--err-text); }
+    .format-pill.warn strong { color: var(--err-text); }
+    .progress-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.15rem 1.4rem;
+      margin-bottom: 1.75rem;
+    }
+    .progress-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.55rem; }
+    .progress-bar-bg { width: 100%; height: 11px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 0.75rem; }
+    .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brand-navy) 0%, var(--accent-gold) 100%); transition: width 0.3s; }
+    .stats-row { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; font-size: 0.87rem; color: var(--text-secondary); }
+    .stats-row strong { color: var(--brand-navy); }
+    .section-heading {
+      font-size: 1.22rem;
+      color: var(--brand-navy);
+      margin: 2rem 0 0.95rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--brand-navy);
+      border-radius: 8px;
+      padding: 1.25rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .module-card:hover { transform: translateY(-2px); border-top-color: var(--accent-gold); }
+    .module-card.gold { border-top-color: var(--accent-gold); }
+    .module-card h3 { color: var(--brand-navy); font-size: 1.08rem; }
+    .module-card p { color: var(--text-secondary); font-size: 0.88rem; flex: 1; }
+    .module-cta { font-weight: 700; font-size: 0.86rem; color: var(--brand-navy); }
+    .filter-row { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 0.35rem 0.78rem;
+      border: 1px solid var(--border-color);
+      background: #fff;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+    .weeks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 0.9rem; }
+    .week-card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--brand-navy);
+      border-radius: 8px;
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .week-card.final { border-left-color: var(--accent-gold); }
+    .week-card.done { background: var(--ok-bg); }
+    .week-head { display: flex; justify-content: space-between; align-items: center; }
+    .week-pill { font-size: 0.72rem; font-weight: 700; padding: 0.14rem 0.5rem; border-radius: 4px; background: #ebf8ff; color: #1e40af; }
+    .week-pill.final { background: #fef3c7; color: #92400e; }
+    .week-card h4 { font-size: 0.96rem; color: var(--brand-navy); }
+    .week-pages { font-size: 0.79rem; color: var(--text-secondary); }
+    .week-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 0.35rem; font-size: 0.83rem; }
+    .week-actions a { text-decoration: none; font-weight: 700; color: var(--brand-navy); }
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.9rem; }
+    .tip-card {
+      background: #fffdf9;
+      border: 1px solid #eadcc0;
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 8px;
+      padding: 0.95rem 1.05rem;
+      font-size: 0.88rem;
+    }
+    .tip-card strong { color: var(--brand-navy); display: block; margin-bottom: 0.25rem; }
+    .errata-box {
+      background: var(--err-bg);
+      border: 1px solid #fecaca;
+      border-left: 5px solid var(--err-border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      margin-top: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--err-text);
+    }
+    .errata-box h3 { font-size: 0.98rem; margin-bottom: 0.45rem; }
+    .errata-box ul { padding-left: 1.2rem; }
+    .errata-box li { margin-bottom: 0.3rem; }
+    .accordion {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .accordion-header {
+      width: 100%;
+      background: #f8fafc;
+      border: none;
+      padding: 0.9rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--brand-navy);
+      cursor: pointer;
+      text-align: left;
+    }
+    .accordion-content { display: none; padding: 1rem 1.15rem; border-top: 1px solid var(--border-color); overflow-x: auto; }
+    .accordion.open .accordion-content { display: block; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { border: 1px solid var(--border-color); padding: 0.48rem 0.65rem; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; color: var(--brand-navy); }
+    code { background: #edf2f7; padding: 0.1rem 0.32rem; border-radius: 4px; font-family: Consolas, ui-monospace, monospace; font-size: 0.85em; color: #9b2c2c; }
+    .reset-btn {
+      background: #edf2f7;
+      border: 1px solid var(--border-color);
+      padding: 0.32rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+    footer {
+      background: var(--brand-navy);
+      color: #a0aec0;
+      text-align: center;
+      padding: 1.75rem 1.5rem;
+      font-size: 0.86rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <span class="course-tag">Aksaray Üniversitesi • İNG-185 Yabancı Dil I (Lisans Ortak Final)</span>
+      <h1>Yabancı Dil I (İngilizce) — Final Çalışma ve Sınav Portalı</h1>
+      <p>10–15. hafta final sunumları (Saatler, Tercihler, Film Türleri, Present Continuous, Stative Verbs, Hava Durumu, Sağlık, Present Simple vs. Continuous, Sıra Sayıları, Aylar–Mevsimler, Was/Were, Dış Görünüş), 1–8. hafta vize köprü konuları, 6 final ders videosu (~185 dk, 15. Hafta Final Tekrarı dahil) ve 2025–2026 gerçek ASÜ final sınavı (A Grubu) taranarak hazırlanan 240 soruluk çalışma portalı.</p>
+    </div>
+  </header>
+
+  <nav class="portal-nav">
+    <div class="portal-nav-inner">
+      <a href="index.html" class="nav-link active">Ana Sayfa</a>
+      <a href="konu_calisma_rehberi.html" class="nav-link">8 Ünite Konu Rehberi</a>
+      <a href="saat_ve_zamanlar_atolyesi.html" class="nav-link">Saat &amp; Zamanlar Atölyesi</a>
+      <a href="kelime_ve_kalip_atolyesi.html" class="nav-link">Kelime &amp; Takvim Atölyesi</a>
+      <a href="final_deneme_sinavi.html" class="nav-link gold-pill">9 Final Provası (240 Soru)</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="exam-banner">
+      <div class="exam-banner-top">
+        <h2>Final Sınavı Resmi Formatı, Soru Dağılımı ve Optik Form Uyarısı</h2>
+        <span class="scope-badge">2025–2026 Gerçek Final + 6 Ders Videosu + 15. Hf. Tekrar</span>
+      </div>
+      <p style="font-size:0.92rem; color:var(--text-secondary);">
+        2025–2026 ASÜ Lisans Yabancı Dil I Final kâğıdındaki resmi talimat: <strong>"Doğru seçeneği optik formdaki 'TEST 1' bölümüne işaretleyiniz. Soru kâğıdındaki cevaplar değerlendirilmeyecektir. Öğrenci numarasını eksiksiz kodlayarak kitapçık türünü mutlaka işaretleyiniz."</strong> Hoca 14. ve 15. hafta ders kayıtlarında özellikle uyardı: vizede <strong>~30 öğrenci pembe optik formu işaretlemeyi unuttu</strong>; sınavda verilen <strong>iki kâğıt da eksiksiz doldurulmalı</strong>, zaman zarflarının altı soru kâğıdında çizilip en sonda pembe optiğe geçirilmelidir. 15. hafta kaydında (<code>30:52</code>, <code>31:46</code>) <strong>1–8. hafta vize konularının da kapsama dahil olduğu</strong> kesin teyit edilmiştir.
+      </p>
+      <div class="format-pills">
+        <div class="format-pill"><strong>25 Soru • 4 Seçenek (A–D)</strong>Her soru 4 puan (100 tam). E şıkkı yok, yanlış doğruyu götürmez.</div>
+        <div class="format-pill"><strong>Süre: 30 Dakika</strong>Sınavda görsel eşleştirme yok; tamamı cümle ve diyalog testi.</div>
+        <div class="format-pill"><strong>240 Dengeli Soru • 9 Prova</strong>Prova 1: 2025–2026 Gerçek Final + Provalar 2–9 sıfır tekrarlı.</div>
+        <div class="format-pill warn"><strong>Pembe Optik Form: TEST 1 + 2 Kâğıt</strong>İki kâğıt da doldurulmalı; Öğrenci No + A/B kitapçık kodlanmazsa 0 puan.</div>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-top">
+        <h3 style="color:var(--brand-navy); font-size:1.02rem;">Çalışma İlerlemesi</h3>
+        <button type="button" class="reset-btn" onclick="resetProgress()">İlerlemeyi Sıfırla</button>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="overallFill"></div></div>
+      <div class="stats-row">
+        <span>Üniteler: <strong id="stUnits">0 / 8</strong></span>
+        <span>Saat &amp; Zamanlar Atölyesi: <strong id="stSaat">0 / 45</strong></span>
+        <span>Kelime &amp; Takvim Atölyesi: <strong id="stKelime">0 / 48</strong></span>
+        <span>Yanlış Defteri: <strong id="stWrong">0</strong></span>
+        <span>Son Deneme: <strong id="stLast">—</strong></span>
+      </div>
+    </div>
+
+    <h2 class="section-heading">4 Çalışma Modülü</h2>
+    <div class="module-grid">
+      <a class="module-card" href="konu_calisma_rehberi.html">
+        <h3>8 Ünite Konu Rehberi</h3>
+        <p>5 final çekirdek ünitesi (10–14. hafta tüm slaytlar ve okuma metinleri) + 3 vize köprü ünitesi (1–8. hafta), arama, filtre ve 32 kontrol sorusu.</p>
+        <span class="module-cta">Rehbere Git →</span>
+      </a>
+      <a class="module-card gold" href="saat_ve_zamanlar_atolyesi.html">
+        <h3>Saat &amp; Zamanlar Atölyesi</h3>
+        <p>Canlı SVG analog saat okuyucu (15 soru), 3 zaman karar makinesi (Simple / Continuous / Was–Were, 15 soru) ve Tercihler + Stative Verbs düellosu (15 soru).</p>
+        <span class="module-cta">Atölyeyi Aç →</span>
+      </a>
+      <a class="module-card" href="kelime_ve_kalip_atolyesi.html">
+        <h3>Kelime &amp; Takvim Atölyesi</h3>
+        <p>10 setlik ezber kartları (~180 kelime), hava–sağlık–film testi (16 soru), aylar–sıra sayıları–mevsimler matrisi (16 soru) ve görünüş–odalar–mekân düellosu (16 soru).</p>
+        <span class="module-cta">Atölyeye Gir →</span>
+      </a>
+      <a class="module-card gold" href="final_deneme_sinavi.html">
+        <h3>9 Final Provası (240 Soru)</h3>
+        <p>2025–2026 gerçek ASÜ final sınavı (Prova 1), 15. hafta resmi tekrar (Prova 2–3), 3 gerçek final provası (4–6), okuma/gramer/vize kampları (7–9) + yanlış defteri.</p>
+        <span class="module-cta">Deneme Çöz →</span>
+      </a>
+    </div>
+
+    <div class="section-heading">
+      <span>8 Ünite Çalışma Planı (Final + Vize Köprü)</span>
+      <div class="filter-row">
+        <button type="button" class="filter-btn active" onclick="filterUnits('all', this)">Tümü (8)</button>
+        <button type="button" class="filter-btn" onclick="filterUnits('final', this)">Final Çekirdek — H.10–14 (5)</button>
+        <button type="button" class="filter-btn" onclick="filterUnits('vize', this)">Vize Köprü — H.1–8 (3)</button>
+      </div>
+    </div>
+    <div class="weeks-grid" id="weeksGrid"></div>
+
+    <h2 class="section-heading">2025–2026 Gerçek Final ve 15. Hafta Tekrarından 12 Kritik Sınav Ayrımı</h2>
+    <div class="tips-grid">
+      <div class="tip-card"><strong>1. Saatlerde "past" vs. "to" ve Çeyrek Kuralı</strong><code>09:15</code> → <strong>quarter past nine</strong>, <code>10:30</code> → <strong>half past ten</strong>. 31–59 arası dakikalarda <em>60'tan çıkarıp bir sonraki saate</em> <strong>to</strong> eklenir: <code>08:45</code> → <strong>quarter to nine</strong>, <code>10:44</code> → <strong>sixteen to eleven</strong>.</div>
+      <div class="tip-card"><strong>2. Üç Tercih Kalıbı Farkı (En Çok Karışan!)</strong><strong>would like + to V1</strong> (<em>I would like <u>to drink</u></em>) · <strong>prefer V-ing + to + V-ing</strong> (<em>prefer sleeping <u>to</u> going</em>) · <strong>would rather + V1 + than + V1</strong> (<em>I'd rather <u>go</u> alone</em>) · <strong>What do you think of + V-ing?</strong></div>
+      <div class="tip-card"><strong>3. Ünlem ve Anlık İpuçları → Present Continuous</strong><code>Shh! Be quiet!</code>, <code>Listen!</code>, <code>Look!</code>, <code>now</code>, <code>right now</code>, <code>at the moment</code>, <code>at present</code>, <code>just now</code> görünce <strong>am/is/are + V-ing</strong> seç: <em>The baby <u>is sleeping</u></em>.</div>
+      <div class="tip-card"><strong>4. "usually ... but today ..." ve "Tibet in winter" Tuzağı</strong>İlk yarı rutin (<code>usually/always/twice a week</code> → <strong>Simple</strong>), ikinci yarı geçici değişim (<code>but today</code> → <strong>Continuous</strong>). 15. Hf. video tuzağı: <em>It <u>snows</u> a lot in Tibet in winter</em> (<em>in winter</em> = genel gerçek → <code>is snowing</code> değil!).</div>
+      <div class="tip-card"><strong>5. 11 Durum Fiili (Stative) vs. "enjoy" İstisnası</strong><code>like, dislike, need, hate, want, prefer, know, believe, belong, understand, love</code> ve sahiplik <code>have</code> <strong>-ing almaz!</strong> (12. Hf. videosu: <em>"Sakın <code>knowing</code> demeyin!"</em>) İstisna: <strong>enjoy</strong> şimdiki zamanda kullanılır (<em>Are you enjoying the party?</em>).</div>
+      <div class="tip-card"><strong>6. "have a shower / have breakfast" Eylemdir</strong><em>He <u>has</u> an iPhone</em> (sahiplik → Present Simple), ama <em>He <u>is having</u> a shower / I <u>am having</u> breakfast right now</em> (eylem → Present Continuous).</div>
+      <div class="tip-card"><strong>7. "Everybody / your exam" Tekil, "People" Çoğuldur</strong>15. Hafta tekrarı vurgusu: <strong>Everybody</strong> <u>is</u> looking / <u>was</u> in the class · <strong>When <u>was</u> your exam?</strong> (tekil). <strong>People</strong> <u>were</u> more polite in the past (düzensiz çoğul).</div>
+      <div class="tip-card"><strong>8. "was / were", "you → were" ve Fiil Yasağı</strong><code>I/He/She/It</code> → <strong>was</strong>; <code>You/We/They</code> → <strong>were</strong> (<code>you</code> asla <code>was</code> almaz!). 14. Hf. video uyarısı: <code>was</code> yanına <code>go</code> / fiil gelmez (<em>I wasn't go</em> YASAK). <em>There <u>were</u> trees years ago, but there <u>aren't</u> any now.</em></div>
+      <div class="tip-card"><strong>9. Sıra Sayıları Yazım Tuzakları</strong><code>1st first</code>, <code>2nd second</code>, <code>3rd third</code>, <code>5th fifth</code>, <code>8th eighth</code>, <code>9th ninth</code> (e düşer!), <code>12th twelfth</code> (ve→f!), <code>20th twentieth</code>, <code>80th eightieth</code> (y→ieth).</div>
+      <div class="tip-card"><strong>10. Aylar ve Mevsim Eşleştirmesi (Banko 2–3 Soru)</strong><strong>Spring:</strong> Mar–Apr–May · <strong>Summer:</strong> Jun–Jul–Aug · <strong>Autumn (Fall):</strong> Sep–Oct–Nov · <strong>Winter:</strong> Dec–Jan–Feb. <em>February = 2nd, May = 5th, July = 7th, November = 11th</em>.</div>
+      <div class="tip-card"><strong>11. Hava Durumu, Sağlık ve Film Cümle İpuçları</strong><em>umbrella</em> → <strong>rainy</strong> · <em>snowball</em> → <strong>snowy</strong> · <em>can't see way</em> → <strong>foggy</strong> · 15. Hf. videoda hocanın tek tek vurguladığı hastalıklar: <strong>toothache, the flu, sunburn, backache, broken legs, fever</strong> · <em>make me laugh</em> → <strong>comedy</strong> · <em>scream</em> → <strong>horror</strong>.</div>
+      <div class="tip-card"><strong>12. Vize Köprüleri: How much, Odalar ve "tall vs. long"</strong>Geçen yılki finalde çıkan vize soruları: <em>How <u>much</u> money...?</em> (sayılamaz) ve <em>sofa, armchair, TV → <u>living room</u></em>. Dış görünüş: insan boyu için <strong>tall</strong> (<code>long</code> nesne içindir!), <em>128 kg → <u>fat</u></em>, <em>can't reach shelf → <u>short</u></em>.</div>
+    </div>
+
+    <div class="errata-box">
+      <h3>Ders PDF'lerindeki Basım / Cevap Anahtarı Hataları (Errata — 6 Video İle Canlı Doğrulandı)</h3>
+      <ul>
+        <li><strong>15. Hafta Slayt 8, Soru 10:</strong> <code>I'd rather ____ than ____ in the lesson.</code> sorusunda PDF'te <em>c) speaking – writing</em> kırmızı kalmıştır. Hoca 15. hafta videosunda (<code>12:24</code>) kuralı bizzat doğruladı: <code>would rather</code> + yalın fiil → <strong>a) speak – write</strong>.</li>
+        <li><strong>15. Hafta Slayt 17, Soru 9:</strong> <code>I and my wife ____ 3 km twice a week.</code> sorusunda PDF'te <em>a) are running</em> kırmızı işaretlidir; hoca 15. hafta videosunda (<code>23:22</code>) bunun <strong>Geniş Zaman</strong> olduğunu ve olumlu cümlede yalın fiil alacağını canlı düzeltti → <strong>d) run</strong>.</li>
+        <li><strong>15. Hafta Slayt 5, Soru 8 (03:00):</strong> PDF cevap anahtarında işaretsiz bırakılmıştı; hoca canlı derste (<code>07:03</code>) doğru cevabı <strong>b) It is three o'clock.</strong> olarak çözdü.</li>
+        <li><strong>10. Hafta Slayt 7 &amp; 12. Hafta Slayt 19:</strong> 10. Hf. Slayt 7'deki <code>03.25 → twenty past three</code> baskı hatasını hoca canlıda (<code>11:18</code>) <strong>twenty-five past three</strong> olarak düzeltti. 12. Hf. Slayt 19 başlığındaki <em>"P. Simple ile kullanılmaz"</em> ifadesini de canlıda <strong>Present Continuous (-ing) ile kullanılmaz</strong> şeklinde düzeltti.</li>
+        <li><strong>13. Hafta Slayt 15, S.2 &amp; 14. Hafta Slayt 5:</strong> 13. Hf. Slayt 15 S.2'de <code>I always feels</code> dizgi hatasıdır (özne <code>I</code> için doğrusu <strong>always feel</strong>). 14. Hf. Slayt 5'teki <em>"There is a car under the car"</em> cümlesini hoca canlı derste (<code>03:24</code>) <strong>cat</strong> olarak düzeltti.</li>
+      </ul>
+    </div>
+
+    <h2 class="section-heading">Sınav Öncesi 5 Dakikalık Hızlı Başvuru Tabloları</h2>
+
+    <div class="accordion open">
+      <button type="button" class="accordion-header" onclick="toggleAcc(this)">
+        <span>1. Üç Zaman Karşılaştırması (Present Simple • Present Continuous • Past "to be")</span><span>▼</span>
+      </button>
+      <div class="accordion-content">
+        <table>
+          <thead><tr><th>Zaman</th><th>Kullanım &amp; İpuçları</th><th>Olumlu (+)</th><th>Olumsuz (−)</th><th>Soru (?)</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Present Simple</strong><br>(Geniş Zaman)</td>
+              <td>Rutin, alışkanlık, bilimsel/iklim doğrusu, tarife • <em>always, usually, often, sometimes, rarely, never, every day, twice a week, on Sundays, in fall</em></td>
+              <td>I/You/We/They + <strong>V1</strong><br>He/She/It + <strong>V-s/-es/-ies</strong></td>
+              <td><strong>don't + V1</strong><br><strong>doesn't + V1</strong></td>
+              <td><strong>Do / Does</strong> + özne + <strong>V1</strong>?</td>
+            </tr>
+            <tr>
+              <td><strong>Present Continuous</strong><br>(Şimdiki Zaman)</td>
+              <td>Şu an süren eylem, geçici durum, yakın kesin plan • <em>now, right now, at the moment, at present, just now, today, this week, Look!, Listen!, Shh! Be quiet!</em></td>
+              <td>I <strong>am</strong> + V-ing<br>He/She/It <strong>is</strong> + V-ing<br>We/You/They <strong>are</strong> + V-ing</td>
+              <td><strong>am not / isn't / aren't</strong> + V-ing</td>
+              <td><strong>Am / Is / Are</strong> + özne + <strong>V-ing</strong>?</td>
+            </tr>
+            <tr>
+              <td><strong>Past "to be"</strong><br>(Geçmiş Durum)</td>
+              <td>Geçmişteki durum, yer, yaş, hava (eylem fiili YOK) • <em>yesterday, last night/week/year, ... ago, in 2002/2019, in the past, then</em></td>
+              <td>I/He/She/It <strong>was</strong><br>We/You/They <strong>were</strong><br><strong>There was / were</strong></td>
+              <td><strong>wasn't / weren't</strong><br><strong>There wasn't / weren't</strong></td>
+              <td><strong>Was / Were</strong> + özne?<br><em>Yes, I was. / No, they weren't.</em></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button type="button" class="accordion-header" onclick="toggleAcc(this)">
+        <span>2. Saat Okuma Formülleri (Telling the Time — 10. &amp; 15. Hafta)</span><span>▼</span>
+      </button>
+      <div class="accordion-content">
+        <table>
+          <thead><tr><th>Dakika</th><th>İfade</th><th>Örnek Dijital</th><th>İngilizce Okunuş (Önce Dakika, Sonra Saat!)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>:00</strong></td><td>o'clock</td><td>05:00 · 09:00</td><td>It is five o'clock. · It is nine o'clock.</td></tr>
+            <tr><td><strong>:15</strong></td><td>(a) quarter past</td><td>09:15 · 13:15</td><td>It is quarter past nine. · It is quarter past one.</td></tr>
+            <tr><td><strong>:30</strong></td><td>half past</td><td>10:30 · 17:30</td><td>It is half past ten. · It is half past five.</td></tr>
+            <tr><td><strong>:45</strong></td><td>(a) quarter to (+1 saat)</td><td>08:45 · 11:45</td><td>It is quarter to nine. · It is quarter to twelve.</td></tr>
+            <tr><td><strong>:01–:29</strong></td><td>[dakika] past [saat]</td><td>10:08 · 02:20</td><td>It is eight past ten. · It is twenty past two.</td></tr>
+            <tr><td><strong>:31–:59</strong></td><td>[60−dk] to [saat+1]</td><td>10:44 · 11:55</td><td>It is sixteen to eleven. · It is five to twelve.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button type="button" class="accordion-header" onclick="toggleAcc(this)">
+        <span>3. Tercih Kalıpları ve 11 Durum Fiili (Stative Verbs + enjoy)</span><span>▼</span>
+      </button>
+      <div class="accordion-content">
+        <table>
+          <thead><tr><th>Kalıp / Kural</th><th>Formül</th><th>Sınav Örneği</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Would like (kibar istek)</strong></td><td><code>would like + to + V1</code> / <code>wouldn't like + to + V1</code></td><td>I would like <strong>to drink</strong> water. / I wouldn't like <strong>to watch</strong> it.</td></tr>
+            <tr><td><strong>Prefer (tercih)</strong></td><td><code>prefer + V-ing + to + V-ing</code> (veya <code>prefer + isim + to + isim</code>)</td><td>I prefer <strong>sleeping</strong> to <strong>going</strong> to work. / I prefer coffee <strong>to</strong> tea.</td></tr>
+            <tr><td><strong>Would rather (tercih)</strong></td><td><code>would rather + V1 + than + V1</code> (<code>to</code> ve <code>-ing</code> YOK!)</td><td>I'd rather <strong>go</strong> alone. / I'd rather <strong>go</strong> camping <strong>than</strong> <strong>go</strong> on a safari.</td></tr>
+            <tr><td><strong>Fikir Sorma &amp; Verme</strong></td><td><code>What do you think of + V-ing?</code> • <code>What's your opinion?</code></td><td><em>In my opinion</em> (düşünceme göre) · <em>I believe</em> (inanıyorum ki) · <em>I think</em> (bence)</td></tr>
+            <tr><td><strong>11 Stative Verb (-ing ALMAZ)</strong></td><td><code>like, dislike, need, hate, want, prefer, know, believe, belong, understand, love</code> (+ sahiplik <code>have</code>)</td><td>She <strong>has</strong> an iPad. · I <strong>don't know</strong>. · The book <strong>belongs</strong> to her. <em>(İstisna: <strong>enjoy</strong> şimdiki zamanda kullanılabilir!)</em></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button type="button" class="accordion-header" onclick="toggleAcc(this)">
+        <span>4. 12 Ay, Sıra Sayıları (Ordinal Numbers), 4 Mevsim ve 7 Gün</span><span>▼</span>
+      </button>
+      <div class="accordion-content">
+        <table>
+          <thead><tr><th>Mevsim</th><th>Aylar ve Sıraları</th><th>Kritik Sıra Sayısı Yazımları</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Winter (Kış)</strong></td><td><strong>December</strong> (12th) • <strong>January</strong> (1st) • <strong>February</strong> (2nd)</td><td>1st <strong>first</strong> • 2nd <strong>second</strong> • 3rd <strong>third</strong></td></tr>
+            <tr><td><strong>Spring (İlkbahar)</strong></td><td><strong>March</strong> (3rd) • <strong>April</strong> (4th) • <strong>May</strong> (5th)</td><td>5th <strong>fifth</strong> • 8th <strong>eighth</strong> • 9th <strong>ninth</strong></td></tr>
+            <tr><td><strong>Summer (Yaz)</strong></td><td><strong>June</strong> (6th) • <strong>July</strong> (7th) • <strong>August</strong> (8th)</td><td>12th <strong>twelfth</strong> • 15th <strong>fifteenth</strong> • 20th <strong>twentieth</strong></td></tr>
+            <tr><td><strong>Autumn / Fall (Sonbahar)</strong></td><td><strong>September</strong> (9th) • <strong>October</strong> (10th) • <strong>November</strong> (11th)</td><td>30th <strong>thirtieth</strong> • 31st <strong>thirty-first</strong> • 80th <strong>eightieth</strong></td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:0.65rem;"><strong>Günler (1st → 7th):</strong> 1. Monday → 2. Tuesday → 3. Wednesday → 4. Thursday → 5. Friday → 6. Saturday → 7. Sunday (Hafta sonu Pazar biter; çalışma haftası Pazartesi başlar).</p>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button type="button" class="accordion-header" onclick="toggleAcc(this)">
+        <span>5. Final Kelime Özeti: Hava Durumu, Sağlık, Film Türleri, Dış Görünüş ve Ev Odaları</span><span>▼</span>
+      </button>
+      <div class="accordion-content">
+        <table>
+          <thead><tr><th>Grup</th><th>Sınavda Çıkan Temel Kelimeler</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Hava Durumu (11. Hf.)</strong></td><td><code>sunny</code> (güneşli), <code>rainy</code> (yağmurlu / umbrella), <code>cloudy</code> (bulutlu), <code>partly cloudy</code>, <code>foggy</code> (sisli / can't see way), <code>snowy</code> (karlı / snowman, snowball), <code>windy</code> (rüzgârlı / kite), <code>stormy</code> (fırtınalı), <code>humid</code> (sıcak ve nemli), <code>hot / warm / cool / cold / freezing (0°C)</code></td></tr>
+            <tr><td><strong>Sağlık (11. Hf.)</strong></td><td><code>a cold</code> (soğuk algınlığı / headache + stuffy nose + cough), <code>the flu</code> (grip), <code>a fever</code> (ateş / aspirin, stay in bed), <code>a headache</code>, <code>a toothache</code> (dentist), <code>a stomach ache</code>, <code>a backache</code>, <code>a sore throat</code> (boğaz ağrısı), <code>a cough</code>, <code>a broken leg</code>, <code>sunburn</code>, <code>(the) measles</code> (kızamık)</td></tr>
+            <tr><td><strong>Film Türleri (10. Hf.)</strong></td><td><code>comedy</code> (make me laugh), <code>cartoon</code> (Rafadan Tayfa, Tom &amp; Jerry), <code>animated film</code> (Shrek, Toy Story), <code>horror</code> (scream), <code>action</code>, <code>drama</code>, <code>science-fiction</code> (Star Wars, Matrix), <code>thriller</code>, <code>documentary</code>, <code>romance</code>, <code>war</code>, <code>fantasy</code>, <code>historical</code>, <code>musical</code></td></tr>
+            <tr><td><strong>Görünüş (14. Hf.)</strong></td><td><strong>Boy:</strong> <code>tall</code> × <code>short</code>, <code>medium height</code> • <strong>Yapı:</strong> <code>well-built</code>, <code>slim (thin)</code> × <code>plump</code> / <code>fat</code> • <strong>Yaş:</strong> <code>young</code> × <code>elderly / old</code>, <code>middle-aged</code> • <strong>Göz:</strong> <code>brown, blue, green, hazel, big, small</code></td></tr>
+            <tr><td><strong>Odalar &amp; Mekanlar</strong></td><td><code>living room</code> (sofa, armchair, TV), <code>kitchen</code> (fridge, cooker), <code>bedroom</code> (bed, wardrobe), <code>bathroom</code> (shower) • <code>chemist's / pharmacy</code> (medicine), <code>bakery</code> (bread), <code>butcher's</code> (meat), <code>hospital</code> (ill), <code>aquarium</code> (sharks/fish)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Aksaray Üniversitesi (ASÜ) — İNG-185 Yabancı Dil I (İngilizce)</strong></p>
+    <p>Final Çalışma ve Sınav Simülasyon Portalı • Tüm ilerleme tarayıcında (localStorage) saklanır.</p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'ing185_final_progress';
+    const UNITS = [
+      { id:'u1', num:'Ünite 1 • 10. Hafta', grp:'final', title:'Telling the Time, Preferences & Film Types', meta:'Saatler (past/to), would like/prefer/rather, 14 Film Türü, Rob & Betty–Tom' },
+      { id:'u2', num:'Ünite 2 • 11. Hafta', grp:'final', title:'Present Continuous (Olumlu), Weather & Health', meta:'am/is/are + V-ing, -ing Yazımı, 15 Hava Durumu, 12 Sağlık, Leyla & Selena & Jack' },
+      { id:'u3', num:'Ünite 3 • 12. Hafta', grp:'final', title:'Present Continuous (Olumsuz/Soru) & Stative Verbs', meta:'isn\'t/aren\'t, Yes/No & Wh-, 11 Durum Fiili (+ enjoy), Atticus & Ural' },
+      { id:'u4', num:'Ünite 4 • 13. Hafta', grp:'final', title:'Present Simple vs. Continuous & Takvim (Aylar/Sıra)', meta:'usually vs. today, Zaman Zarfları, 1st–100th, Aylar–Mevsimler, Jan–Luke & Canada Day' },
+      { id:'u5', num:'Ünite 5 • 14. Hafta', grp:'final', title:'Simple Past "to be" (Was / Were) & Appearance', meta:'was/were/wasn\'t/weren\'t, There were vs. aren\'t, Dış Görünüş, Metin & Cold Monday' },
+      { id:'u6', num:'Ünite 6 • 1 & 8. Hf.', grp:'vize', title:'Verb to be, Zamirler, Possessive \'s, Ülke & Aile', meta:'Vize Köprü • your/My brother and I tuzakları, belongs to, from+ülke vs. milliyet' },
+      { id:'u7', num:'Ünite 7 • 2–4. Hf.', grp:'vize', title:'Present Simple, Articles (a/an), Çoğullar & Can/Can\'t', meta:'Vize Köprü • a university/an hour, düzensiz çoğullar, this/that, can + V1' },
+      { id:'u8', num:'Ünite 8 • 5–8. Hf.', grp:'vize', title:'Countable/Uncountable, How much/many, Have got & Odalar', meta:'Vize Köprü • How much money, bread, some/any, There is/are, living room & mekanlar' }
+    ];
+    let curFilter = 'all';
+
+    function getProgress() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; } }
+    function saveProgress(p) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {} }
+
+    function filterUnits(grp, btn) {
+      curFilter = grp;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderUnits();
+    }
+
+    function toggleUnit(id) {
+      const p = getProgress();
+      p.units = p.units || {};
+      p.units[id] = !p.units[id];
+      saveProgress(p);
+      renderUnits();
+      updateStats();
+    }
+
+    function renderUnits() {
+      const p = getProgress();
+      const map = p.units || {};
+      const list = UNITS.filter(u => curFilter === 'all' || u.grp === curFilter);
+      document.getElementById('weeksGrid').innerHTML = list.map(u => {
+        const done = !!map[u.id];
+        return `
+          <article class="week-card ${u.grp} ${done ? 'done' : ''}">
+            <div class="week-head">
+              <span class="week-pill ${u.grp}">${u.grp === 'final' ? 'Final Çekirdek' : 'Vize Köprü'}</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--brand-navy);">${u.num}</span>
+            </div>
+            <h4>${u.title}</h4>
+            <div class="week-pages">${u.meta}</div>
+            <div class="week-actions">
+              <a href="konu_calisma_rehberi.html#${u.id}">Konuyu Oku →</a>
+              <label style="display:flex; align-items:center; gap:0.35rem; cursor:pointer; font-weight:600;">
+                <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleUnit('${u.id}')"> ${done ? 'Tamam' : 'Bitti'}
+              </label>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateStats() {
+      const p = getProgress();
+      const uDone = Object.values(p.units || {}).filter(Boolean).length;
+      const sOk = Object.values(p.saatQuiz || {}).filter(v => v === true).length
+                + Object.values(p.tenseQuiz || {}).filter(v => v === true).length
+                + Object.values(p.prefQuiz || {}).filter(v => v === true).length;
+      const kOk = Object.values(p.havaQuiz || {}).filter(v => v === true).length
+                + Object.values(p.takvimQuiz || {}).filter(v => v === true).length
+                + Object.values(p.gorunusQuiz || {}).filter(v => v === true).length;
+      const wrongs = (p.wrongIds || []).length;
+
+      document.getElementById('stUnits').textContent = `${uDone} / 8`;
+      document.getElementById('stSaat').textContent = `${sOk} / 45`;
+      document.getElementById('stKelime').textContent = `${kOk} / 48`;
+      document.getElementById('stWrong').textContent = String(wrongs);
+      document.getElementById('stLast').textContent = p.lastExam ? `${p.lastExam.score} p (${p.lastExam.label})` : '—';
+
+      const pct = Math.min(100, Math.round((uDone / 8) * 35 + (sOk / 45) * 32.5 + (kOk / 48) * 32.5));
+      document.getElementById('overallFill').style.width = `${pct}%`;
+    }
+
+    function toggleAcc(btn) { btn.parentElement.classList.toggle('open'); }
+    function resetProgress() {
+      if (!confirm('Tüm çalışma ilerlemen sıfırlansın mı?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      renderUnits();
+      updateStats();
+    }
+
+    renderUnits();
+    updateStats();
+  </script>
+</body>
+</html>

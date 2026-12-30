@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saat, Zamanlar ve Kalıplar Atölyesi | İNG-185 Final</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --brand-navy: #1e3a5f;
+      --brand-navy-light: #2c5282;
+      --accent-gold: #c89d54;
+      --border-color: #e2e8f0;
+      --ok-bg: #f0fdf4;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --err-bg: #fef2f2;
+      --err-border: #dc2626;
+      --err-text: #991b1b;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.58;
+      padding-bottom: 60px;
+    }
+    header {
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 1.75rem 1.5rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+    .header-inner { max-width: 1140px; margin: 0 auto; }
+    .course-tag {
+      display: inline-block;
+      background: rgba(200,157,84,0.22);
+      color: #f6e0b5;
+      border: 1px solid var(--accent-gold);
+      padding: 0.22rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    header h1 { font-size: 1.72rem; margin-bottom: 0.35rem; }
+    header p { color: #cbd5e0; font-size: 0.95rem; max-width: 860px; }
+    .portal-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .portal-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      padding: 0.45rem 0.92rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: #edf2f7; color: var(--brand-navy); }
+    .nav-link.active { background: var(--brand-navy); color: #fff; }
+    .nav-link.gold-pill { border: 1px solid var(--accent-gold); background: #fffaf0; color: #8c631e; }
+    main { max-width: 1140px; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .tab-btn {
+      background: #fff;
+      border: 2px solid var(--border-color);
+      color: var(--brand-navy);
+      padding: 0.56rem 1.05rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.3rem 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+    .card.gold { border-left: 5px solid var(--accent-gold); }
+    .card h2 { font-size: 1.15rem; color: var(--brand-navy); margin-bottom: 0.45rem; }
+    .card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.65rem; }
+    .clock-lab {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 1.35rem;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+    @media (max-width: 720px) { .clock-lab { grid-template-columns: 1fr; } }
+    .clock-readout {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+    .digital-big {
+      font-family: Consolas, ui-monospace, monospace;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--brand-navy);
+    }
+    .english-time { font-size: 1.22rem; font-weight: 800; color: #92400e; margin: 0.25rem 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
+    .chip {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      padding: 0.34rem 0.68rem;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      cursor: pointer;
+    }
+    .chip:hover, .chip.active { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+    .chip.gold-chip { background: #fffbeb; border-color: var(--accent-gold); color: #7c5210; }
+    .signal-box {
+      margin-top: 0.85rem;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--brand-navy);
+      border-radius: 6px;
+      padding: 0.9rem 1.05rem;
+      font-size: 0.9rem;
+    }
+    .q-grid { display: grid; gap: 0.85rem; }
+    .q-box {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+    }
+    .q-top { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+    .q-title { font-weight: 700; color: var(--text-primary); font-size: 0.95rem; }
+    .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.45rem; margin-top: 0.55rem; }
+    .q-opt {
+      text-align: left;
+      padding: 0.55rem 0.78rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+    .q-opt:hover:not(:disabled) { border-color: var(--brand-navy); background: #fff; }
+    .q-opt.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .q-opt.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .q-exp { display: none; margin-top: 0.55rem; font-size: 0.84rem; color: var(--text-secondary); background: #f8fafc; padding: 0.55rem 0.75rem; border-left: 3px solid var(--accent-gold); border-radius: 4px; }
+    .q-exp.show { display: block; }
+    .score-pill {
+      display: inline-block;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 0.5rem; }
+    th, td { border: 1px solid var(--border-color); padding: 0.45rem 0.65rem; text-align: left; }
+    th { background: #f1f5f9; color: var(--brand-navy); }
+    footer {
+      background: var(--brand-navy);
+      color: #a0aec0;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.86rem;
+      margin-top: 2rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="course-tag">Aksaray Üniversitesi • İNG-185 İnteraktif Gramer Laboratuvarı</span>
+      <h1>Saat, Zamanlar ve Tercih Kalıpları Atölyesi (45 Soru)</h1>
+      <p>Canlı SVG analog saat okuyucu (15 soru), 3 zaman karar makinesi (Present Simple / Present Continuous / Was–Were, 15 soru) ve Tercihler + 11 Stative Verb düellosu (15 soru).</p>
+    </div>
+  </header>
+
+  <nav class="portal-nav">
+    <div class="portal-nav-inner">
+      <a href="index.html" class="nav-link">Ana Sayfa</a>
+      <a href="konu_calisma_rehberi.html" class="nav-link">8 Ünite Konu Rehberi</a>
+      <a href="saat_ve_zamanlar_atolyesi.html" class="nav-link active">Saat &amp; Zamanlar Atölyesi</a>
+      <a href="kelime_ve_kalip_atolyesi.html" class="nav-link">Kelime &amp; Takvim Atölyesi</a>
+      <a href="final_deneme_sinavi.html" class="nav-link gold-pill">9 Final Provası (240 Soru)</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="tab-bar">
+      <button type="button" class="tab-btn active" onclick="showTab('saat', this)">1. Canlı Saat Okuyucu (15 Soru)</button>
+      <button type="button" class="tab-btn" onclick="showTab('zaman', this)">2. 3 Zaman Karar Makinesi (15 Soru)</button>
+      <button type="button" class="tab-btn" onclick="showTab('tercih', this)">3. Tercihler &amp; Stative Verbs (15 Soru)</button>
+    </div>
+
+    <!-- TAB 1: CLOCK LAB -->
+    <section class="tab-panel active" id="tab-saat">
+      <div class="card gold">
+        <h2>Canlı Analog Saat ve "past / to" Simülatörü</h2>
+        <p>Herhangi bir sınav saatine tıkla: akrep/yelkovan hareket eder, önce dakika sonra saat okunuşu ve kuralı anında gösterilir.</p>
+        <div class="clock-lab">
+          <div id="clockSvgWrap" style="text-align:center;"></div>
+          <div class="clock-readout">
+            <div class="digital-big" id="clkDigital">09:15</div>
+            <div class="english-time" id="clkEnglish">It is quarter past nine.</div>
+            <div id="clkRule" style="font-size:0.87rem; color:var(--text-secondary);"></div>
+            <div class="chip-row" id="clkPresets"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-top">
+          <h2>Saat Okuma Uygulama Testi (15 Soru)</h2>
+          <span class="score-pill" id="sc-saatQuiz">0 / 15 doğru</span>
+        </div>
+        <div class="q-grid" id="list-saatQuiz"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 3 TENSES MACHINE -->
+    <section class="tab-panel" id="tab-zaman">
+      <div class="card gold">
+        <h2>3 Zaman Sinyal Kelimesi Analizörü (Present Simple • Present Continuous • Was/Were)</h2>
+        <p>Sınav cümlesinde en hızlı çözüm yolu <strong>zaman zarfını veya ünlemi</strong> yakalamaktır. Bir ipucuna tıkla:</p>
+        <div class="chip-row" id="sigChips"></div>
+        <div class="signal-box" id="sigOut"></div>
+      </div>
+
+      <div class="card">
+        <div class="q-top">
+          <h2>3 Zaman Karşılaştırma Testi (15 Soru)</h2>
+          <span class="score-pill" id="sc-tenseQuiz">0 / 15 doğru</span>
+        </div>
+        <div class="q-grid" id="list-tenseQuiz"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PREFERENCES & STATIVE VERBS -->
+    <section class="tab-panel" id="tab-tercih">
+      <div class="card gold">
+        <h2>Tercih Kalıpları &amp; 11 Stative Verb Karşılaştırma Tablosu</h2>
+        <table>
+          <thead><tr><th>Kalıp / Fiil</th><th>Yapı</th><th>Doğru Örnek</th><th>Sınav Tuzağı (Yanlış)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>would like / wouldn't like</strong></td><td><code>+ to + V1</code></td><td>I would like <strong>to drink</strong> water.</td><td>would like drinking / would like drink</td></tr>
+            <tr><td><strong>prefer ... to ...</strong></td><td><code>+ V-ing + to + V-ing</code></td><td>I prefer <strong>sleeping to going</strong>.</td><td>prefer sleep to go / prefer ... than ...</td></tr>
+            <tr><td><strong>would rather ... than ...</strong></td><td><code>+ V1 + than + V1</code></td><td>I'd rather <strong>go</strong> alone. / <strong>speak than write</strong></td><td>I'd rather to go / I'd rather going</td></tr>
+            <tr><td><strong>What do you think of ...?</strong></td><td><code>of + V-ing / isim</code></td><td>What do you think of <strong>going out</strong>?</td><td>think of go out / think of to go out</td></tr>
+            <tr><td><strong>11 Stative Verbs</strong></td><td><code>Simple Present (-ing YOK)</code></td><td><code>like, dislike, need, hate, want, prefer, know, believe, belong, understand, love</code> + sahiplik <code>have</code></td><td>is knowing / is wanting / is belonging / is having an iPhone</td></tr>
+            <tr><td><strong>İstisna: enjoy &amp; eylem have</strong></td><td><code>Continuous ALABİLİR</code></td><td>Are you <strong>enjoying</strong> the party? / He is <strong>having</strong> a shower.</td><td>(Bu ikisi eylem/anlık his bildirir, -ing alabilir!)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="q-top">
+          <h2>Tercihler ve Stative Verbs Düellosu (15 Soru)</h2>
+          <span class="score-pill" id="sc-prefQuiz">0 / 15 doğru</span>
+        </div>
+        <div class="q-grid" id="list-prefQuiz"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Aksaray Üniversitesi (ASÜ) — İNG-185 Yabancı Dil I</strong></p>
+    <p>Saat, Zamanlar ve Kalıplar Atölyesi • 45 etkileşimli soru (localStorage kayıtlı).</p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'ing185_final_progress';
+    const LETTERS = ['A','B','C','D'];
+    function getP() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; } }
+    function saveP(p) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {} }
+
+    function showTab(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+    }
+
+    // ---- SVG CLOCK GENERATOR ----
+    const WORDS = ['','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty','twenty-one','twenty-two','twenty-three','twenty-four','twenty-five','twenty-six','twenty-seven','twenty-eight','twenty-nine'];
+    function timeToEnglish(h, m) {
+      const h12 = (h % 12) || 12;
+      const next12 = ((h12) % 12) + 1;
+      if (m === 0) return { txt: `It is ${WORDS[h12]} o'clock.`, rule: `Tam saatlerde (:00) daima "saat + o'clock" kullanılır.` };
+      if (m === 15) return { txt: `It is quarter past ${WORDS[h12]}.`, rule: `Çeyrek geçe (:15) = "quarter past + mevcut saat" (${WORDS[h12]}).` };
+      if (m === 30) return { txt: `It is half past ${WORDS[h12]}.`, rule: `Buçuklu saatlerde (:30) = "half past + mevcut saat" (${WORDS[h12]}).` };
+      if (m === 45) return { txt: `It is quarter to ${WORDS[next12]}.`, rule: `Çeyrek kala (:45) = "quarter to + BİR SONRAKİ SAAT" (${WORDS[next12]}).` };
+      if (m < 30) return { txt: `It is ${WORDS[m]} past ${WORDS[h12]}.`, rule: `01–29 arası dakikalarda önce dakika (${WORDS[m]}), sonra "past", sonra saat (${WORDS[h12]}) gelir.` };
+      const rem = 60 - m;
+      return { txt: `It is ${WORDS[rem]} to ${WORDS[next12]}.`, rule: `31–59 arası dakikalarda 60'tan çıkarılır (60 − ${m} = ${rem}), sonra "to + BİR SONRAKİ SAAT" (${WORDS[next12]}) söylenir.` };
+    }
+
+    function makeClockSVG(h, m, size) {
+      const hAng = ((h % 12) + m / 60) * 30 - 90;
+      const mAng = m * 6 - 90;
+      const hx = 100 + 46 * Math.cos(hAng * Math.PI / 180);
+      const hy = 100 + 46 * Math.sin(hAng * Math.PI / 180);
+      const mx = 100 + 68 * Math.cos(mAng * Math.PI / 180);
+      const my = 100 + 68 * Math.sin(mAng * Math.PI / 180);
+      let ticks = '', nums = '';
+      for (let i = 1; i <= 12; i++) {
+        const a = (i * 30 - 90) * Math.PI / 180;
+        const tx1 = 100 + 82 * Math.cos(a), ty1 = 100 + 82 * Math.sin(a);
+        const tx2 = 100 + 90 * Math.cos(a), ty2 = 100 + 90 * Math.sin(a);
+        const nx = 100 + 70 * Math.cos(a), ny = 100 + 70 * Math.sin(a) + 5;
+        ticks += `<line x1="${tx1.toFixed(1)}" y1="${ty1.toFixed(1)}" x2="${tx2.toFixed(1)}" y2="${ty2.toFixed(1)}" stroke="#1e3a5f" stroke-width="2.5"/>`;
+        nums += `<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a5f">${i}</text>`;
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 200 200" aria-label="Saat ${h}:${String(m).padStart(2,'0')}">
+        <circle cx="100" cy="100" r="94" fill="#fff" stroke="#1e3a5f" stroke-width="6"/>
+        <circle cx="100" cy="100" r="88" fill="none" stroke="#c89d54" stroke-width="2"/>
+        ${ticks}${nums}
+        <line x1="100" y1="100" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#1e3a5f" stroke-width="6" stroke-linecap="round"/>
+        <line x1="100" y1="100" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#c89d54" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="6" fill="#1e3a5f"/>
+      </svg>`;
+    }
+
+    const PRESETS = [
+      [9,15,'09:15 (2025 Final)'],[10,30,'10:30 (2025 Final)'],[8,45,'08:45'],[13,15,'13:15'],
+      [17,30,'17:30'],[11,55,'11:55'],[10,44,'10:44 (15. Hf)'],[10,8,'10:08 (15. Hf)'],
+      [5,2,'05:02 (15. Hf)'],[10,37,'10:37 (15. Hf)'],[3,0,'03:00'],[11,45,'11:45']
+    ];
+    function setClock(h, m) {
+      document.getElementById('clockSvgWrap').innerHTML = makeClockSVG(h, m, 190);
+      document.getElementById('clkDigital').textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+      const r = timeToEnglish(h, m);
+      document.getElementById('clkEnglish').textContent = r.txt;
+      document.getElementById('clkRule').textContent = r.rule;
+    }
+    document.getElementById('clkPresets').innerHTML = PRESETS.map(([h,m,lbl]) =>
+      `<button type="button" class="chip" onclick="setClock(${h},${m})">${lbl}</button>`
+    ).join('') + `<button type="button" class="chip gold-chip" onclick="setClock(Math.floor(Math.random()*12)+1, [0,5,8,15,20,25,30,37,40,44,45,55][Math.floor(Math.random()*12)])">Rastgele Saat</button>`;
+    setClock(9, 15);
+
+    // ---- 3 TENSES SIGNAL ANALYZER ----
+    const SIGNALS = [
+      ['usually / always / every day / twice a week', 'PRESENT SIMPLE (Geniş Zaman)', 'Düzenli alışkanlık ve sıklık bildirir. I/You/We/They → V1, He/She/It → V-s/-es. Örnek: My father usually drives to work.'],
+      ['in Rize in fall / in Tibet in winter / The earth...', 'PRESENT SIMPLE (Genel & Bilimsel Doğru)', 'İklim, doğa ve bilimsel gerçekler her zaman Present Simple alır. Örnek: It rains a lot in Rize in fall. / The earth goes around the sun.'],
+      ['Shh! Be quiet! / Listen! / Look!', 'PRESENT CONTINUOUS (Şimdiki Zaman)', 'Ünlemler tam şu anda gerçekleşen eylemi gösterir → am/is/are + V-ing. Örnek: Shh! Be quiet. The baby is sleeping.'],
+      ['now / right now / at the moment / at present / just now', 'PRESENT CONTINUOUS (Şimdiki Zaman)', 'Konuşma anında devam eden eylem → am/is/are + V-ing. Örnek: I am studying English at the moment.'],
+      ['... usually ..., but today / this morning ...', 'KONTRAST: Simple → Continuous', 'İlk kısım rutin (Present Simple), "but today" ile başlayan kısım bugüne özel geçici durumdur (Present Continuous).'],
+      ['tomorrow / this week (biletli kesin plan)', 'PRESENT CONTINUOUS (Yakın Plan)', 'Planlanmış kesin yakın gelecek → We are flying to the USA tomorrow.'],
+      ['yesterday / last night / last Friday / ... ago / in 2002', 'SIMPLE PAST "to be" (was / were)', 'Geçmişteki durum cümlesi! I/He/She/It → was (wasn\'t); You/We/They → were (weren\'t).'],
+      ['years ago ... but ... now', 'KONTRAST: were → aren\'t (was → is)', 'Geçmişte vardı, şimdi yok: There were a lot of trees here years ago, but there aren\'t any now.'],
+      ['It is rainy vs. It is raining (11. Hf. Video)', 'HAVA DURUMU AYRIMI', '"What is the weather like?" sorusuna sıfatla "It is rainy / sunny / snowy" denir; anlık yağış eylemi "It is raining now" şeklinde söylenir.']
+    ];
+    function showSig(i) {
+      document.querySelectorAll('#sigChips .chip').forEach((c, idx) => c.classList.toggle('active', idx === i));
+      const [k, t, d] = SIGNALS[i];
+      document.getElementById('sigOut').innerHTML = `<strong>${t}</strong> (${k})<br>${d}`;
+    }
+    document.getElementById('sigChips').innerHTML = SIGNALS.map(([k], i) => `<button type="button" class="chip" onclick="showSig(${i})">${k}</button>`).join('');
+    showSig(0);
+
+    // ---- 45 BALANCED QUIZ QUESTIONS (15 + 15 + 15) ----
+    const DATA = {
+      saatQuiz: [
+        { q: '09:15 → What time is it?', opts: ['It is half past nine.','It is quarter to nine.','It is nine o\'clock.','It is quarter past nine.'], a: 'D', exp: '09:15 = dokuzu çeyrek geçiyor → quarter past nine.' },
+        { q: '10:30 → What time is it?', opts: ['It is half past ten.','It is quarter past ten.','It is half to eleven.','It is ten o\'clock.'], a: 'A', exp: '10:30 = on buçuk → half past ten.' },
+        { q: '08:45 → What time is it?', opts: ['It is quarter past eight.','It is quarter to nine.','It is quarter to eight.','It is half past eight.'], a: 'B', exp: '08:45 = dokuza çeyrek var → quarter to nine.' },
+        { q: '10:44 → Which sentence matches this time?', opts: ['It is sixteen past ten.','It is forty-four to eleven.','It is sixteen to eleven.','It is sixteen to ten.'], a: 'C', exp: '60 − 44 = 16 dakika var, bir sonraki saat 11 → sixteen to eleven.' },
+        { q: '10:08 → Which sentence matches this time?', opts: ['It is eight to ten.','It is ten past eight.','It is eight past eleven.','It is eight past ten.'], a: 'D', exp: 'Onu sekiz geçiyor → eight past ten.' },
+        { q: '06:00 → What time is it?', opts: ['It is six o\'clock.','It is half past six.','It is quarter past six.','It is six past twelve.'], a: 'A', exp: 'Tam saatlerde o\'clock kullanılır → six o\'clock.' },
+        { q: '02:20 → What time is it?', opts: ['It is twenty to two.','It is twenty past two.','It is twenty past three.','It is two past twenty.'], a: 'B', exp: 'Önce geçen dakika (twenty), sonra past, sonra saat (two).' },
+        { q: '11:55 → What time is it?', opts: ['It is five past eleven.','It is five to eleven.','It is five to twelve.','It is fifty-five past eleven.'], a: 'C', exp: 'On ikiye beş var → five to twelve.' },
+        { q: '12:15 → What time is it?', opts: ['It is quarter to twelve.','It is half past twelve.','It is twelve o\'clock.','It is quarter past twelve.'], a: 'D', exp: '12:15 = on ikiyi çeyrek geçiyor → quarter past twelve.' },
+        { q: '03:45 → What time is it?', opts: ['It is a quarter to four.','It is a quarter past three.','It is a quarter to three.','It is half past three.'], a: 'A', exp: '03:45 = dörde çeyrek var → a quarter to four.' },
+        { q: '05:02 → What time is it?', opts: ['It is five past two.','It is two past five.','It is two to five.','It is five to two.'], a: 'B', exp: '15. Hafta Slayt 4: Beşi iki geçiyor → two past five.' },
+        { q: '10:37 → What time is it?', opts: ['It is twenty-three to ten.','It is twenty-three past ten.','It is twenty-three to eleven.','It is thirty-seven to eleven.'], a: 'C', exp: '60 − 37 = 23; bir sonraki saat 11 → twenty-three to eleven.' },
+        { q: 'It is quarter to one. → Dijital saat kaçtır?', opts: ['01:15','01:45','12:15','12:45'], a: 'D', exp: 'Bire çeyrek var = 12:45.' },
+        { q: 'It is twenty-five to seven. → Dijital saat kaçtır?', opts: ['06:35','07:25','07:35','06:25'], a: 'A', exp: 'Yediye yirmi beş var: 60 − 25 = 35 → 06:35.' },
+        { q: 'It is half past five p.m. → 24 saatlik dilimde kaçtır?', opts: ['05:30','17:30','17:15','16:30'], a: 'B', exp: 'p.m. öğleden sonradır: 5:30 p.m. = 17:30.' }
+      ],
+      tenseQuiz: [
+        { q: 'Shh! Be quiet. The baby ________ right now.', opts: ['sleeps','sleep','is sleeping','are sleeping'], a: 'C', exp: 'Ünlem + right now → Present Continuous: is sleeping.' },
+        { q: 'My father usually ________ to work, but today he ________ the bus.', opts: ['drive – is taking','is driving – takes','drives – takes','drives – is taking'], a: 'D', exp: 'usually → Present Simple (drives); but today → Present Continuous (is taking).' },
+        { q: 'It ________ a lot in Rize in fall.', opts: ['rains','is raining','raining','rain'], a: 'A', exp: 'Genel iklim doğrusu → Present Simple: rains.' },
+        { q: 'Today ________ Monday, and yesterday ________ Sunday.', opts: ['was – is','is – was','are – were','were – are'], a: 'B', exp: 'Today → is; yesterday → was.' },
+        { q: 'A: ________ your sons at home last Friday?  B: No, they ________.', opts: ['Was – wasn\'t','Were – were','Were – weren\'t','Are – aren\'t'], a: 'C', exp: 'your sons çoğul + last Friday → Were / weren\'t.' },
+        { q: 'I am studying English ________.', opts: ['yesterday','on Mondays','last month','at the moment'], a: 'D', exp: 'Present Continuous şimdiki zaman zarfı ister → at the moment.' },
+        { q: 'There ________ a lot of trees here years ago, but there ________ any now.', opts: ['were – aren\'t','was – isn\'t','aren\'t – were','weren\'t – are'], a: 'A', exp: 'years ago + çoğul → were; now + olumsuz çoğul → aren\'t.' },
+        { q: 'A: What ________?  B: He is a doctor.', opts: ['is your uncle doing','does your uncle do','does your uncle doing','is your uncle do'], a: 'B', exp: 'Meslek sorusu Present Simple ile sorulur: What does your uncle do?' },
+        { q: 'Where is John? — He is in the bathroom. He ________ a shower.', opts: ['has','have','is having','is making'], a: 'C', exp: 'have a shower eylemdir, şu an devam ediyor → is having.' },
+        { q: 'Everybody ________ in the class yesterday.', opts: ['were','are','is','was'], a: 'D', exp: 'Everybody tekil kabul edilir + yesterday → was.' },
+        { q: 'People ________ more polite in the past.', opts: ['were','was','are','did'], a: 'A', exp: 'People çoğuldur + in the past → were.' },
+        { q: 'My wife and I ________ 3 km twice a week.', opts: ['are running','run','runs','is running'], a: 'B', exp: 'twice a week düzenli alışkanlıktır + çoğul özne → run.' },
+        { q: 'Look! The bus ________ right now. Hurry up!', opts: ['comes','come','is coming','are coming'], a: 'C', exp: 'Look! + right now → Present Continuous: is coming.' },
+        { q: 'The train ________ from the station at 7:00 every morning.', opts: ['is leaving','leaving','leave','leaves'], a: 'D', exp: 'Tarifeler ve every morning → Present Simple: leaves.' },
+        { q: 'A: ________ they coming over for dinner tonight?  B: Yes, they ________.', opts: ['Are – are','Do – do','Is – is','Were – were'], a: 'A', exp: 'Fiilde -ing var ve özne çoğul (they) → Are / are.' }
+      ],
+      prefQuiz: [
+        { q: 'I\'m thirsty. I would like ________ a glass of water, please.', opts: ['drink','to drink','drinking','drinks'], a: 'B', exp: 'would like + to + V1 → would like to drink.' },
+        { q: 'No, it\'s OK. I\'d rather ________ alone.', opts: ['to go','going','go','goes'], a: 'C', exp: 'would rather sonrası yalın fiil (V1) gelir → I\'d rather go.' },
+        { q: 'I prefer ________ in bed to ________ to work.', opts: ['sleep – go','sleeping – go','sleep – going','sleeping – going'], a: 'D', exp: 'prefer + V-ing + to + V-ing → sleeping – going.' },
+        { q: 'What do you think of ________ tonight?', opts: ['going out','go out','to go out','to going out'], a: 'A', exp: 'of edatından sonra fiil -ing alır → going out.' },
+        { q: 'I\'d rather go camping ________ go on a safari.', opts: ['to','than','for','of'], a: 'B', exp: 'prefer ... TO ... ama would rather ... THAN ...' },
+        { q: 'Which sentence is grammatically CORRECT?', opts: ['I wouldn\'t like watching that film.','I wouldn\'t like watch that film.','I wouldn\'t like to watch that film.','I wouldn\'t like to watching that film.'], a: 'C', exp: 'Olumsuz yapı: wouldn\'t like + to + V1.' },
+        { q: 'He ________ an iPhone and a tablet. He is so lucky!', opts: ['is having','have','are having','has'], a: 'D', exp: 'Sahiplik anlamında "have" stative fiildir, -ing almaz → has.' },
+        { q: 'A: ________ the party?  B: Yes, very much, thank you.', opts: ['Are you enjoying','Are you enjoy','Do you enjoying','Is you enjoying'], a: 'A', exp: '12. Hafta Slayt 21 istisnası: "enjoy" Present Continuous ile kullanılabilir.' },
+        { q: 'I ________ the answer to this question.', opts: ['am not knowing','don\'t know','not knowing','doesn\'t know'], a: 'B', exp: '"know" stative fiildir, Present Continuous almaz → don\'t know.' },
+        { q: 'That yellow bag ________ to my sister.', opts: ['is belonging','belong','belongs','belonging'], a: 'C', exp: '"belong" stative fiildir, tekil öznede → belongs.' },
+        { q: '"In my opinion" ifadesinin Türkçe karşılığı nedir?', opts: ['Tercih ederim','Öyle inanıyorum ki','Bana göre değil','Benim düşünceme göre'], a: 'D', exp: 'In my opinion = Benim düşünceme göre.' },
+        { q: 'Samara ________ an umbrella because it is raining.', opts: ['needs','is needing','need','needing'], a: 'A', exp: '"need" stative fiildir, -ing almaz → Samara needs.' },
+        { q: 'Julien ________ the poem very well.', opts: ['is understanding','understands','understand','understanding'], a: 'B', exp: '"understand" stative fiildir → understands.' },
+        { q: 'I\'d rather ________ than ________ in the lesson.', opts: ['speaking – writing','speak – writing','speak – write','speaking – write'], a: 'C', exp: 'would rather + V1 + than + V1 → speak – write.' },
+        { q: 'Which verb CAN be used in Present Continuous according to Week 12?', opts: ['know','belong','want','enjoy'], a: 'D', exp: '12. Hafta Slayt 21: know, belong ve want -ing almaz; "enjoy" şimdiki zamanla kullanılabilir.' }
+      ]
+    };
+
+    function renderQuiz(key) {
+      const p = getP();
+      const map = p[key] || {};
+      const list = DATA[key];
+      let okCount = 0;
+      document.getElementById('list-' + key).innerHTML = list.map((item, i) => {
+        const st = map[i];
+        if (st === true) okCount++;
+        const optsHtml = item.opts.map((o, oi) => {
+          const L = LETTERS[oi];
+          const cls = ['q-opt'];
+          if (st !== undefined) {
+            if (L === item.a) cls.push('ok');
+            else if (st === L) cls.push('err');
+          }
+          return `<button type="button" class="${cls.join(' ')}" onclick="ansQuiz('${key}',${i},'${L}')" ${st !== undefined ? 'disabled' : ''}><strong>${L})</strong> ${o}</button>`;
+        }).join('');
+        return `<div class="q-box">
+          <div class="q-title">${i+1}. ${item.q}</div>
+          <div class="q-opts">${optsHtml}</div>
+          <div class="q-exp${st !== undefined ? ' show' : ''}"><strong>Açıklama:</strong> ${item.exp}</div>
+        </div>`;
+      }).join('');
+      document.getElementById('sc-' + key).textContent = `${okCount} / ${list.length} doğru`;
+    }
+
+    function ansQuiz(key, idx, letter) {
+      const p = getP();
+      p[key] = p[key] || {};
+      p[key][idx] = (letter === DATA[key][idx].a) ? true : letter;
+      saveP(p);
+      renderQuiz(key);
+    }
+
+    renderQuiz('saatQuiz');
+    renderQuiz('tenseQuiz');
+    renderQuiz('prefQuiz');
+  </script>
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelime, Takvim ve Sağlık Atölyesi | İNG-185 Final</title>
+  <style>
+    :root {
+      --bg-page: #f4f5f7;
+      --bg-card: #ffffff;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --brand-navy: #1e3a5f;
+      --brand-navy-light: #2c5282;
+      --accent-gold: #c89d54;
+      --border-color: #e2e8f0;
+      --ok-bg: #f0fdf4;
+      --ok-border: #16a34a;
+      --ok-text: #166534;
+      --err-bg: #fef2f2;
+      --err-border: #dc2626;
+      --err-text: #991b1b;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.58;
+      padding-bottom: 60px;
+    }
+    header {
+      background: var(--brand-navy);
+      color: #fff;
+      padding: 1.75rem 1.5rem;
+      border-bottom: 4px solid var(--accent-gold);
+    }
+    .header-inner { max-width: 1140px; margin: 0 auto; }
+    .course-tag {
+      display: inline-block;
+      background: rgba(200,157,84,0.22);
+      color: #f6e0b5;
+      border: 1px solid var(--accent-gold);
+      padding: 0.22rem 0.7rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    header h1 { font-size: 1.72rem; margin-bottom: 0.35rem; }
+    header p { color: #cbd5e0; font-size: 0.95rem; max-width: 860px; }
+    .portal-nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+    .portal-nav-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.65rem 1.5rem;
+      overflow-x: auto;
+    }
+    .nav-link {
+      padding: 0.45rem 0.92rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .nav-link:hover { background: #edf2f7; color: var(--brand-navy); }
+    .nav-link.active { background: var(--brand-navy); color: #fff; }
+    .nav-link.gold-pill { border: 1px solid var(--accent-gold); background: #fffaf0; color: #8c631e; }
+    main { max-width: 1140px; margin: 1.5rem auto; padding: 0 1.25rem; }
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .tab-btn {
+      background: #fff;
+      border: 2px solid var(--border-color);
+      color: var(--brand-navy);
+      padding: 0.56rem 1.05rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--brand-navy); border-color: var(--brand-navy); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.3rem 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+    .card.gold { border-left: 5px solid var(--accent-gold); }
+    .card h2 { font-size: 1.15rem; color: var(--brand-navy); margin-bottom: 0.45rem; }
+    .card p { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 0.65rem; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.9rem; }
+    .chip {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      padding: 0.35rem 0.72rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--brand-navy);
+      cursor: pointer;
+    }
+    .chip.active, .chip:hover { background: var(--brand-navy); color: #fff; border-color: var(--brand-navy); }
+    .flash-box {
+      max-width: 600px;
+      margin: 0.75rem auto;
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-top: 5px solid var(--accent-gold);
+      border-radius: 10px;
+      min-height: 195px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1.4rem;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .f-tag { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); margin-bottom: 0.5rem; }
+    .f-main { font-size: 1.55rem; font-weight: 800; color: var(--brand-navy); }
+    .f-note { font-size: 0.88rem; color: #92400e; margin-top: 0.55rem; }
+    .flash-ctrl { max-width: 600px; margin: 0.75rem auto 0; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      background: var(--brand-navy);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.48rem 0.9rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn.secondary { background: #edf2f7; color: var(--brand-navy); border: 1px solid var(--border-color); }
+    .q-grid { display: grid; gap: 0.85rem; }
+    .q-box {
+      background: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+    }
+    .q-top { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+    .q-title { font-weight: 700; color: var(--text-primary); font-size: 0.95rem; }
+    .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.45rem; margin-top: 0.55rem; }
+    .q-opt {
+      text-align: left;
+      padding: 0.55rem 0.78rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+    .q-opt:hover:not(:disabled) { border-color: var(--brand-navy); background: #fff; }
+    .q-opt.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .q-opt.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .q-exp { display: none; margin-top: 0.55rem; font-size: 0.84rem; color: var(--text-secondary); background: #f8fafc; padding: 0.55rem 0.75rem; border-left: 3px solid var(--accent-gold); border-radius: 4px; }
+    .q-exp.show { display: block; }
+    .score-pill {
+      display: inline-block;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+    .cal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.55rem; margin-top: 0.65rem; }
+    .cal-card { background: #f8fafc; border: 1px solid var(--border-color); border-left: 4px solid var(--brand-navy); border-radius: 6px; padding: 0.6rem 0.75rem; font-size: 0.84rem; }
+    .cal-card.win { border-left-color: #3182ce; }
+    .cal-card.spr { border-left-color: #38a169; }
+    .cal-card.sum { border-left-color: #d69e2e; }
+    .cal-card.aut { border-left-color: #dd6b20; }
+    footer {
+      background: var(--brand-navy);
+      color: #a0aec0;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.86rem;
+      margin-top: 2rem;
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="course-tag">Aksaray Üniversitesi • İNG-185 Kelime ve Takvim Laboratuvarı</span>
+      <h1>Kelime, Takvim, Sağlık ve Mekan Atölyesi (10 Set + 48 Soru)</h1>
+      <p>10 setlik ezber kartları (~180 kelime) + 2025–2026 gerçek final tarzında 48 cümle testi (Hava/Sağlık/Film: 16 • Takvim/Sıra Sayıları: 16 • Dış Görünüş/Odalar/Mekân: 16).</p>
+    </div>
+  </header>
+
+  <nav class="portal-nav">
+    <div class="portal-nav-inner">
+      <a href="index.html" class="nav-link">Ana Sayfa</a>
+      <a href="konu_calisma_rehberi.html" class="nav-link">8 Ünite Konu Rehberi</a>
+      <a href="saat_ve_zamanlar_atolyesi.html" class="nav-link">Saat &amp; Zamanlar Atölyesi</a>
+      <a href="kelime_ve_kalip_atolyesi.html" class="nav-link active">Kelime &amp; Takvim Atölyesi</a>
+      <a href="final_deneme_sinavi.html" class="nav-link gold-pill">9 Final Provası (240 Soru)</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="tab-bar">
+      <button type="button" class="tab-btn active" onclick="showTab('kartlar', this)">1. Ezber Kartları (10 Set)</button>
+      <button type="button" class="tab-btn" onclick="showTab('hava', this)">2. Hava, Sağlık &amp; Film (16 Soru)</button>
+      <button type="button" class="tab-btn" onclick="showTab('takvim', this)">3. Aylar, Sıra Sayıları &amp; Mevsim (16 Soru)</button>
+      <button type="button" class="tab-btn" onclick="showTab('gorunus', this)">4. Görünüş, Odalar &amp; Mekan (16 Soru)</button>
+    </div>
+
+    <!-- TAB 1: FLASHCARDS -->
+    <section class="tab-panel active" id="tab-kartlar">
+      <div class="card gold">
+        <h2>10 Setlik Final + Vize Köprü Ezber Kartları</h2>
+        <p>Seti seç, karta tıkla (veya <strong>Boşluk</strong> tuşuna bas) ve çevir.</p>
+        <div class="chip-row" id="setChips"></div>
+        <div class="flash-box" onclick="flipCard()">
+          <div class="f-tag" id="fSide">İngilizce</div>
+          <div class="f-main" id="fMain"></div>
+          <div class="f-note" id="fNote"></div>
+        </div>
+        <div class="flash-ctrl">
+          <button type="button" class="btn secondary" onclick="navCard(-1)">← Önceki</button>
+          <span id="fCount" style="font-weight:700; color:var(--brand-navy);">1 / 1</span>
+          <button type="button" class="btn secondary" onclick="shufCards()">Karıştır</button>
+          <button type="button" class="btn" onclick="navCard(1)">Sonraki →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WEATHER, HEALTH & FILMS -->
+    <section class="tab-panel" id="tab-hava">
+      <div class="card">
+        <div class="q-top">
+          <h2>Hava Durumu, Sağlık ve Film Türleri Cümle Testi (16 Soru)</h2>
+          <span class="score-pill" id="sc-havaQuiz">0 / 16 doğru</span>
+        </div>
+        <p>Sınavda görsel eşleştirme yok; doğrudan bu şekilde cümle içi ipuçlarıyla sorulur.</p>
+        <div class="q-grid" id="list-havaQuiz"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CALENDAR & ORDINALS -->
+    <section class="tab-panel" id="tab-takvim">
+      <div class="card gold">
+        <h2>12 Ay, Sıra Sayısı ve Mevsim Matrisi</h2>
+        <div class="cal-grid">
+          <div class="cal-card win"><strong>1st — January</strong><br>Ocak • Winter</div>
+          <div class="cal-card win"><strong>2nd — February</strong><br>Şubat • Winter</div>
+          <div class="cal-card spr"><strong>3rd — March</strong><br>Mart • Spring</div>
+          <div class="cal-card spr"><strong>4th — April</strong><br>Nisan • Spring</div>
+          <div class="cal-card spr"><strong>5th — May</strong><br>Mayıs • Spring</div>
+          <div class="cal-card sum"><strong>6th — June</strong><br>Haziran • Summer</div>
+          <div class="cal-card sum"><strong>7th — July</strong><br>Temmuz • Summer</div>
+          <div class="cal-card sum"><strong>8th — August</strong><br>Ağustos • Summer</div>
+          <div class="cal-card aut"><strong>9th — September</strong><br>Eylül • Autumn/Fall</div>
+          <div class="cal-card aut"><strong>10th — October</strong><br>Ekim • Autumn/Fall</div>
+          <div class="cal-card aut"><strong>11th — November</strong><br>Kasım • Autumn/Fall</div>
+          <div class="cal-card win"><strong>12th — December</strong><br>Aralık • Winter</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="q-top">
+          <h2>Sıra Sayıları, Aylar, Günler &amp; Mevsimler Testi (16 Soru)</h2>
+          <span class="score-pill" id="sc-takvimQuiz">0 / 16 doğru</span>
+        </div>
+        <div class="q-grid" id="list-takvimQuiz"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: APPEARANCE, ROOMS & PLACES -->
+    <section class="tab-panel" id="tab-gorunus">
+      <div class="card">
+        <div class="q-top">
+          <h2>Dış Görünüş, Ev Odaları, Mekanlar ve Countable Düellosu (16 Soru)</h2>
+          <span class="score-pill" id="sc-gorunusQuiz">0 / 16 doğru</span>
+        </div>
+        <div class="q-grid" id="list-gorunusQuiz"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Aksaray Üniversitesi (ASÜ) — İNG-185 Yabancı Dil I</strong></p>
+    <p>Kelime, Takvim ve Sağlık Atölyesi • 10 ezber seti + 48 soru (localStorage kayıtlı).</p>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'ing185_final_progress';
+    const LETTERS = ['A','B','C','D'];
+    function getP() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; } }
+    function saveP(p) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); } catch (e) {} }
+
+    function showTab(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+    }
+
+    const SETS = {
+      'Film Türleri (14)': [
+        ['comedy','komedi','They make me laugh. (2025 Final)'],['cartoon','çizgi film','Rafadan Tayfa, Tom & Jerry (2025 Final)'],
+        ['animated film','animasyon filmi','Kung Fu Panda, Shrek, Toy Story'],['horror film','korku filmi','You scream when you watch it.'],
+        ['action film','aksiyon filmi','Kill Bill, James Bond, Rambo'],['science-fiction','bilim kurgu','Star Wars, Matrix, Terminator, E.T.'],
+        ['thriller','gerilim filmi','The Godfather, Seven, Pulp Fiction'],['drama','dram filmi','Forrest Gump, The Pianist'],
+        ['documentary','belgesel','Gerçek bilgi ve doğa/tarih'],['romance','romantik / aşk filmi','Aşk ve ilişkiler'],
+        ['war movie','savaş filmi','Askerler ve savaşlar'],['fantasy','fantastik film','Büyü ve hayal dünyası'],
+        ['historical','tarihi film','Geçmiş dönemler'],['musical','müzikal','Şarkılı ve danslı film']
+      ],
+      'Hava Durumu (15)': [
+        ['rainy','yağmurlu','Take your umbrella. (2025 Final)'],['sunny','güneşli','Wear your sunglasses.'],
+        ['cloudy','bulutlu','I can\'t see the sun.'],['partly cloudy','parçalı bulutlu','11. Hf. Slayt 23'],
+        ['foggy','sisli','I can\'t see the way.'],['snowy','karlı','play snowball / make a snowman'],
+        ['windy','rüzgârlı','fly a kite'],['stormy','fırtınalı / sağanak yağışlı','cold and stormy'],
+        ['wet / humid','nemli / yağışlı','humid = hot and wet'],['hot','sıcak','40°C'],
+        ['warm','ılık','It is warm in spring.'],['cool','serin','10–15°C'],
+        ['cold','soğuk','-7°C / -15°C'],['freezing','dondurucu soğuk','0°C (11. Hf. termometre)'],
+        ['below freezing','sıfırın altında','0°C altı']
+      ],
+      'Sağlık Problemleri (14)': [
+        ['a cold','soğuk algınlığı','headache + stuffy nose + cough (2025 Final)'],['a toothache','diş ağrısı','see a dentist (2025 Final)'],
+        ['a headache','baş ağrısı','terrible headache'],['a stomach ache','karın / mide ağrısı','I don\'t feel well.'],
+        ['a backache','sırt / bel ağrısı','ağır kaldırmak'],['the flu','grip','In the winter, people often have the flu.'],
+        ['a fever','yüksek ateş','take aspirin and stay in bed'],['a sore throat','boğaz ağrısı / şişliği','can\'t talk easily'],
+        ['a cough','öksürük','stuffy nose + cough'],['a broken leg','kırık bacak','can\'t walk'],
+        ['sunburn','güneş yanığı','under the hot sun'],['(the) measles','kızamık','11. Hf. Slayt 27'],
+        ['What\'s the matter?','Neyin var / sorun ne?','= What\'s wrong with you?'],['chemist\'s / pharmacy','eczane','buy some medicine']
+      ],
+      'Aylar & Mevsimler (16)': [
+        ['January','Ocak (1st)','Winter'],['February','Şubat (2nd)','Winter (2025 Final)'],
+        ['March','Mart (3rd)','Spring'],['April','Nisan (4th)','Spring'],
+        ['May','Mayıs (5th)','Spring (15. Hf)'],['June','Haziran (6th)','Summer'],
+        ['July','Temmuz (7th)','Summer (2025 Final)'],['August','Ağustos (8th)','Summer'],
+        ['September','Eylül (9th)','Autumn / Fall'],['October','Ekim (10th)','Autumn / Fall (Halloween: 31st)'],
+        ['November','Kasım (11th)','Autumn / Fall'],['December','Aralık (12th)','Winter'],
+        ['Spring','İlkbahar','March, April, May'],['Summer','Yaz','June, July, August'],
+        ['Autumn / Fall','Sonbahar','September, October, November'],['Winter','Kış','December, January, February']
+      ],
+      'Sıra Sayıları (18)': [
+        ['1st','first','düzensiz'],['2nd','second','düzensiz (February)'],
+        ['3rd','third','düzensiz'],['4th','fourth','+th'],
+        ['5th','fifth','five → fifth (May)'],['7th','seventh','July'],
+        ['8th','eighth','çift t YOK!'],['9th','ninth','e düşer! (nine → ninth)'],
+        ['11th','eleventh','November'],['12th','twelfth','ve → f! (twelve → twelfth)'],
+        ['15th','fifteenth',''],['20th','twentieth','y → ieth'],
+        ['21st','twenty-first',''],['22nd','twenty-second',''],
+        ['30th','thirtieth',''],['31st','thirty-first','Halloween'],
+        ['40th','fortieth','forty → fortieth'],['80th','eightieth','eighty → eightieth']
+      ],
+      'Dış Görünüş (16)': [
+        ['tall','uzun boylu','zıttı: short'],['short','kısa boylu','can\'t reach the shelf'],
+        ['(of) medium height','orta boylu','14. Hf. Slayt 21'],['well-built','yapılı / sportif','zıttı (slayt): fat'],
+        ['slim (thin)','ince / zayıf','40 kilos → slim'],['plump','tombul / balık etli','not fat or slim'],
+        ['fat','şişman','128 kilos → fat (2025 Final)'],['young','genç','zıttı: old'],
+        ['middle-aged','orta yaşlı','in his 40s (forties)'],['elderly / old','yaşlı','more than 60 / in his 70s'],
+        ['hazel eyes','ela göz','14. Hf. Slayt 21'],['brown / blue / green','kahverengi / mavi / yeşil','göz renkleri'],
+        ['big / small eyes','büyük / küçük göz',''],['in his 40s','kırklı yaşlarında','forties'],
+        ['in his 70s','yetmişli yaşlarında','seventies'],['fond of','düşkün / seven','wasn\'t fond of going to school']
+      ],
+      'Odalar & Mekanlar (16)': [
+        ['living room','oturma odası','sofa, armchair, TV (2025 Final)'],['kitchen','mutfak','fridge, cooker, sink'],
+        ['bedroom','yatak odası','bed, wardrobe'],['bathroom','banyo','shower, sink'],
+        ['hospital','hastane','when you are ill'],['pharmacy / chemist\'s','eczane','buy medicine'],
+        ['bakery','fırın','buy bread'],['butcher\'s','kasap','buy meat'],
+        ['pet shop','evcil hayvan dükkanı','buy a fish / bird'],['fire station','itfaiye istasyonu','8. Hf. Slayt 32'],
+        ['aquarium','akvaryum','sharks, fish (8. Hf. Slayt 32)'],['museum','müze','fossils, history'],
+        ['shopping mall','AVM / alışveriş merkezi','clothes shop'],['theatre','tiyatro','8. Hf. Slayt 32'],
+        ['bank','banka','money'],['supermarket','süpermarket','groceries']
+      ],
+      'Yiyecek & Kıyafet — H.8 (16)': [
+        ['bread (U)','ekmek (SAYILAMAZ!)','a bread OLMAZ → some/any bread'],['rice / sugar / salt (U)','pirinç / şeker / tuz','tozlar sayılamaz'],
+        ['butter / jam / juice (U)','tereyağı / reçel / meyve suyu','sıvı/yağ sayılamaz'],['slice (C)','dilim (SAYILABİLİR)','a slice of bread'],
+        ['onion rings','soğan halkası','8. Hf. Slayt 31'],['fries','patates kızartması','8. Hf. Slayt 31'],
+        ['shrimp','karides','8. Hf. Slayt 31'],['spaghetti / soup','spagetti / çorba',''],
+        ['trainers','spor ayakkabı','8. Hf. Slayt 33'],['trousers','pantolon',''],
+        ['skirt','etek',''],['sweater','kazak',''],
+        ['coat / jacket','kaban / ceket',''],['shorts / jeans','şort / kot pantolon',''],
+        ['hat / watch','şapka / kol saati',''],['glasses','gözlük','wearing glasses']
+      ],
+      'Stative Verbs & -ing (15)': [
+        ['like / dislike','sevmek / sevmemek','-ing ALMAZ'],['want / need','istemek / ihtiyaç duymak','-ing ALMAZ'],
+        ['hate / love','nefret etmek / çok sevmek','-ing ALMAZ'],['prefer','tercih etmek','-ing ALMAZ'],
+        ['know / understand','bilmek / anlamak','-ing ALMAZ'],['believe','inanmak','-ing ALMAZ'],
+        ['belong','ait olmak','-ing ALMAZ'],['have (sahiplik)','sahip olmak','He has an iPhone (-ing ALMAZ)'],
+        ['enjoy (İSTİSNA!)','keyif almak','-ing ALABİLİR: Are you enjoying?'],['have a shower / breakfast','duş almak / kahvaltı etmek','eylem → -ing ALABİLİR'],
+        ['sit → sitting','çift sessiz kuralı','set→setting, run→running, put→putting, cut→cutting, get→getting'],['dance → dancing','-e düşer','make→making, arrive→arriving, write→writing, come→coming'],
+        ['everybody','herkes','TEKİL (is / was)'],['people','insanlar','ÇOĞUL (are / were)'],
+        ['times (kez/defa)','sayılabilir çoğul','How MANY times a day?']
+      ],
+      'Vize Köprü: Çoğullar & Aile (16)': [
+        ['child → children','çocuk → çocuklar','childrens YANLIŞ'],['tooth → teeth','diş → dişler','tooths YANLIŞ'],
+        ['foot → feet','ayak → ayaklar',''],['mouse → mice','fare → fareler','mouses YANLIŞ'],
+        ['sheep / fish / deer','değişmeyen çoğullar','sheeps YANLIŞ'],['person → people','kişi → insanlar',''],
+        ['a university','/yu/ sesi → a','TUZAK'],['an hour','h okunmaz → an','TUZAK'],
+        ['uncle / aunt','amca-dayı / teyze-hala',''],['nephew / niece','erkek yeğen / kız yeğen',''],
+        ['cousin','kuzen (kız/erkek)',''],['mother-in-law','kaynana','-in-law = kayın'],
+        ['Where from? → ülke','I\'m from Italy.','from Italian YANLIŞ'],['Nationality? → milliyet','I\'m American.','from kullanılmaz'],
+        ['How much money?','para sayılamaz','2025 Final S.18'],['hairdresser / dentist','kuaför / diş hekimi','cuts hair / takes care of teeth']
+      ]
+    };
+
+    let curSet = Object.keys(SETS)[0], cards = [], ci = 0, flipped = false;
+    function selectSet(k) {
+      curSet = k; cards = SETS[k].slice(); ci = 0; flipped = false;
+      document.getElementById('setChips').innerHTML = Object.keys(SETS).map(n =>
+        `<button type="button" class="chip${n === curSet ? ' active' : ''}" onclick="selectSet('${n.replace(/'/g,"\\'")}')">${n}</button>`
+      ).join('');
+      renderCard();
+    }
+    function renderCard() {
+      const c = cards[ci];
+      document.getElementById('fSide').textContent = flipped ? 'Türkçe / Sınav Notu' : 'İngilizce Kavram';
+      document.getElementById('fMain').textContent = flipped ? c[1] : c[0];
+      document.getElementById('fNote').textContent = flipped ? c[2] : 'Çevirmek için tıkla';
+      document.getElementById('fCount').textContent = `${ci + 1} / ${cards.length}`;
+    }
+    function flipCard() { flipped = !flipped; renderCard(); }
+    function navCard(d) { ci = (ci + d + cards.length) % cards.length; flipped = false; renderCard(); }
+    function shufCards() {
+      for (let i = cards.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [cards[i], cards[j]] = [cards[j], cards[i]]; }
+      ci = 0; flipped = false; renderCard();
+    }
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('tab-kartlar').classList.contains('active')) return;
+      if (e.key === ' ') { e.preventDefault(); flipCard(); }
+      else if (e.key === 'ArrowRight') navCard(1);
+      else if (e.key === 'ArrowLeft') navCard(-1);
+    });
+    selectSet(curSet);
+
+    // ---- 48 BALANCED QUIZ QUESTIONS (16 + 16 + 16; A-D = 12x4) ----
+    const QDATA = {
+      havaQuiz: [
+        { q: 'Please take your umbrella. It is ________ today.', opts: ['rainy','windy','foggy','freezing'], a: 'A', exp: 'Şemsiye yağmurlu havada alınır → rainy.' },
+        { q: 'I have a terrible ________, so I must see my dentist.', opts: ['headache','toothache','backache','sunburn'], a: 'B', exp: 'Diş hekimi (dentist) → toothache.' },
+        { q: 'Children like watching ________ such as Tom and Jerry and Rafadan Tayfa.', opts: ['thrillers','documentaries','cartoons','war movies'], a: 'C', exp: 'Çizgi film = cartoons.' },
+        { q: 'You scream when you watch ________ films.', opts: ['comedy','romance','musical','horror'], a: 'D', exp: 'Çığlık attıran film türü korku filmidir → horror.' },
+        { q: 'I like ________ films because they make me laugh a lot.', opts: ['comedy','drama','action','thriller'], a: 'A', exp: 'Güldüren (make me laugh) → comedy.' },
+        { q: 'I have a terrible headache, a cough and a stuffy nose. I have a ________.', opts: ['broken leg','cold','sunburn','toothache'], a: 'B', exp: 'Baş ağrısı + öksürük + tıkalı burun = soğuk algınlığı (a cold).' },
+        { q: 'I can\'t see the road in front of me. It is very ________ today.', opts: ['sunny','warm','foggy','hot'], a: 'C', exp: 'Görüş mesafesinin düşmesi sisli havadır → foggy.' },
+        { q: 'Children are playing snowball outside. It is ________ today.', opts: ['rainy','cloudy','windy','snowy'], a: 'D', exp: 'Kartopu karlı havada oynanır → snowy.' },
+        { q: 'You can fly a kite easily when the weather is ________.', opts: ['windy','foggy','rainy','humid'], a: 'A', exp: 'Uçurtma rüzgârlı havada uçar → windy.' },
+        { q: 'You have ________. Take some aspirin and stay in bed.', opts: ['a broken leg','a fever','a sunburn','a toothache'], a: 'B', exp: 'Aspirin + yatak istirahati → yüksek ateş (a fever).' },
+        { q: 'A: ________ is the weather like in Bursa today?  B: It is rainy.', opts: ['How','Where','What','When'], a: 'C', exp: 'Cümlede "like" varsa soru "What" ile başlar: What is the weather like?' },
+        { q: 'A: ________?  B: I don\'t feel well. I have a stomach ache.', opts: ['What time is it?','How old are you?','Where do you live?','What\'s wrong with you?'], a: 'D', exp: 'Sağlık sorununu sorma kalıbı: What\'s wrong with you? / What\'s the matter?' },
+        { q: 'Star Wars and The Matrix are famous ________ films.', opts: ['science-fiction','historical','romance','musical'], a: 'A', exp: 'Bilim kurgu filmleri → science-fiction.' },
+        { q: 'In the winter, people often catch ________.', opts: ['sunburn','the flu','broken legs','backache'], a: 'B', exp: 'Kışın sık görülen hastalık griptir → the flu.' },
+        { q: 'The temperature is 0°C outside. It is ________.', opts: ['very humid','quite warm','freezing','really hot'], a: 'C', exp: '0°C = dondurucu soğuk (freezing).' },
+        { q: 'Don\'t stay in the hot sun all afternoon or you will get ________.', opts: ['a cold','a cough','a fever','sunburn'], a: 'D', exp: 'Güneş yanığı = sunburn.' }
+      ],
+      takvimQuiz: [
+        { q: 'March, April and May are the months of ________.', opts: ['spring','summer','fall','winter'], a: 'A', exp: 'Mart–Nisan–Mayıs = ilkbahar (spring).' },
+        { q: 'February is the ________ month of the year.', opts: ['first','second','third','fourth'], a: 'B', exp: 'Şubat yılın 2. ayıdır → second.' },
+        { q: '________ is the seventh month of the year.', opts: ['June','May','July','August'], a: 'C', exp: '7. ay Temmuz\'dur → July.' },
+        { q: 'You can make a snowman because it is ________ time.', opts: ['spring','summer','autumn','winter'], a: 'D', exp: 'Kardan adam kışın yapılır → winter.' },
+        { q: 'The day before Saturday is ________.', opts: ['Friday','Sunday','Thursday','Monday'], a: 'A', exp: 'Cumartesi\'den önceki gün Cuma\'dır → Friday.' },
+        { q: 'The start of the working week is ________.', opts: ['Sunday','Monday','Tuesday','Saturday'], a: 'B', exp: 'Çalışma haftası Pazartesi başlar → Monday.' },
+        { q: 'The eleventh month of the year is ________.', opts: ['October','December','November','September'], a: 'C', exp: '11. ay Kasım\'dır → November.' },
+        { q: 'The seventh day of the week is ________.', opts: ['Monday','Friday','Saturday','Sunday'], a: 'D', exp: 'Haftanın 7. günü Pazar\'dır → Sunday.' },
+        { q: 'The ________ month of the year is May.', opts: ['fifth','fourth','sixth','third'], a: 'A', exp: 'Mayıs 5. aydır → fifth.' },
+        { q: 'What day comes before Thursday?', opts: ['Tuesday','Wednesday','Friday','Monday'], a: 'B', exp: 'Perşembe\'den önce Çarşamba (Wednesday) gelir.' },
+        { q: 'September, October and November are the months of ________.', opts: ['spring','summer','autumn','winter'], a: 'C', exp: 'Eylül–Ekim–Kasım = sonbahar (autumn / fall).' },
+        { q: 'Which ordinal spelling is CORRECT for 9th?', opts: ['nineth','ninenth','nine','ninth'], a: 'D', exp: 'nine → ninth ("e" harfi düşer!).' },
+        { q: 'Which ordinal spelling is CORRECT for 12th?', opts: ['twelfth','twelveth','twelvth','twelth'], a: 'A', exp: 'twelve → twelfth ("ve" → "f" olur!).' },
+        { q: 'How do we write "80th" in words?', opts: ['eightyth','eightieth','eighth','eighty'], a: 'B', exp: 'Sonu -y ile biten onluklar -ieth alır → eightieth.' },
+        { q: 'Which one is the ODD ONE OUT (farklı olan)?', opts: ['SPRING','WINTER','OCTOBER','SUMMER'], a: 'C', exp: 'Spring, winter ve summer mevsimdir; October aydır.' },
+        { q: 'In Canada, people celebrate Canada Day on ________.', opts: ['October 31st','January 1st','May 19th','July 1st'], a: 'D', exp: '13. Hafta okuma parçası: Canada Day = July the first (1 Temmuz); Halloween = October 31st.' }
+      ],
+      gorunusQuiz: [
+        { q: 'Jack is 128 kilos. He is too ________.', opts: ['fat','slim','young','short'], a: 'A', exp: '128 kilo → fat.' },
+        { q: 'A sofa, an armchair and a TV are in the ________.', opts: ['kitchen','living room','bathroom','bedroom'], a: 'B', exp: 'Kanepe, koltuk, TV → oturma odası (living room).' },
+        { q: 'She can\'t reach the books on the top shelf. She is ________.', opts: ['tall','slim','short','strong'], a: 'C', exp: 'Üst rafa yetişememek → short.' },
+        { q: 'Fatma is only 40 kilos. She is very ________.', opts: ['fat','plump','elderly','slim'], a: 'D', exp: '40 kilo → slim.' },
+        { q: 'How ________ money does he need to buy a new smart phone?', opts: ['much','many','some','any'], a: 'A', exp: 'money sayılamaz → How much money?' },
+        { q: 'Kerem does sports every day. He is very ________.', opts: ['elderly','well-built','plump','short'], a: 'B', exp: 'Sportif ve yapılı → well-built.' },
+        { q: 'Where do you go when you need some medicine?', opts: ['bakery','pet shop','pharmacy','butcher\'s'], a: 'C', exp: 'İlaç almak için eczaneye (pharmacy / chemist\'s) gidilir.' },
+        { q: 'Which noun is UNCOUNTABLE (sayılamayan) in English?', opts: ['biscuit','slice','pencil','bread'], a: 'D', exp: 'İngilizcede bread (ekmek) sayılamaz; slice (dilim) sayılır.' },
+        { q: 'Hande is neither fat nor slim. She is ________.', opts: ['plump','tall','old','young'], a: 'A', exp: 'Ne şişman ne zayıf → plump.' },
+        { q: 'My grandparents are over 75 years old. They are ________.', opts: ['young','elderly','medium height','slim'], a: 'B', exp: '75 yaş üstü → elderly / old.' },
+        { q: 'A fridge, a cooker and a sink are usually in the ________.', opts: ['bedroom','living room','kitchen','bathroom'], a: 'C', exp: 'Buzdolabı, ocak ve lavabo mutfaktadır → kitchen.' },
+        { q: 'You can buy fresh bread at a ________.', opts: ['butcher\'s','pharmacy','hospital','bakery'], a: 'D', exp: 'Ekmek fırından alınır → bakery.' },
+        { q: 'You wear ________ on your feet when you go jogging.', opts: ['trainers','a hat','a sweater','glasses'], a: 'A', exp: 'Spor ayakkabısı = trainers.' },
+        { q: 'You can watch sharks and colourful fish in an ________.', opts: ['library','aquarium','fire station','bakery'], a: 'B', exp: '8. Hafta Slayt 32 → aquarium.' },
+        { q: 'Jackson is a great basketball player. He is very ________.', opts: ['short','old','tall','plump'], a: 'C', exp: 'Basketbolcu → tall.' },
+        { q: 'How ________ times a day do you brush your teeth?', opts: ['much','some','any','many'], a: 'D', exp: 'times (kez/defa) sayılabilir çoğuldur → How many times?' }
+      ]
+    };
+
+    function renderQ(key) {
+      const p = getP();
+      const map = p[key] || {};
+      const list = QDATA[key];
+      let okCount = 0;
+      document.getElementById('list-' + key).innerHTML = list.map((item, i) => {
+        const st = map[i];
+        if (st === true) okCount++;
+        const optsHtml = item.opts.map((o, oi) => {
+          const L = LETTERS[oi];
+          const cls = ['q-opt'];
+          if (st !== undefined) {
+            if (L === item.a) cls.push('ok');
+            else if (st === L) cls.push('err');
+          }
+          return `<button type="button" class="${cls.join(' ')}" onclick="ansQ('${key}',${i},'${L}')" ${st !== undefined ? 'disabled' : ''}><strong>${L})</strong> ${o}</button>`;
+        }).join('');
+        return `<div class="q-box">
+          <div class="q-title">${i+1}. ${item.q}</div>
+          <div class="q-opts">${optsHtml}</div>
+          <div class="q-exp${st !== undefined ? ' show' : ''}"><strong>Açıklama:</strong> ${item.exp}</div>
+        </div>`;
+      }).join('');
+      document.getElementById('sc-' + key).textContent = `${okCount} / ${list.length} doğru`;
+    }
+    function ansQ(key, idx, letter) {
+      const p = getP();
+      p[key] = p[key] || {};
+      p[key][idx] = (letter === QDATA[key][idx].a) ? true : letter;
+      saveP(p);
+      renderQ(key);
+    }
+
+    renderQ('havaQuiz');
+    renderQ('takvimQuiz');
+    renderQ('gorunusQuiz');
+  </script>
+</body>
+</html>
