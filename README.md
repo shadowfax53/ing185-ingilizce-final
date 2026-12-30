@@ -20,3 +20,6 @@ Aksaray Üniversitesi **İNG-185 Yabancı Dil I (Lisans)** dersi final sınavı 
 ## Teknik Notlar
 - Harici CDN veya sunucu bağımlılığı yoktur; doğrudan tarayıcıda ve GitHub Pages üzerinde çalışır.
 - İlerleme verileri tarayıcının yerel belleğinde (`localStorage: ing185_final_progress`) saklanır.
+
+
+- Son güncelleme: 30 Aralık 2026
